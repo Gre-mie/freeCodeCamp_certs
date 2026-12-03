@@ -37,7 +37,7 @@
           <th>Rate</th>
         </tr>
       </thead>
-      <tbody>
+      <tbody id="inventory-body">
         <tr class="to-read">
           <td>The Nature of Code</td>
           <td>Daniel Shiffman</td>
@@ -92,7 +92,7 @@
       </tbody>
     </table>
 
-    <form action="" method=""> <!-- TODO: update action and method to work with JS -->
+    <form id="inventory-form" action="" method="">
       <h2>Add a Book</h2>
       <div>
         <label for="form-book-title">Title</label>
@@ -128,7 +128,7 @@
         >
           <option value="">--choose a category--</option>
           <hr/>
-          <option value="autobiography">autobiography</option>
+          <option value="autobiography">Autobiography</option>
           <option value="education">Education</option>
           <option value="entertainment">Entertainment</option>
           <option value="other">Other</option>
@@ -137,5 +137,6 @@
       <input id="form-submit-book" type="submit" value="Add Book">
     </form>
 
+    <script src="./script.js" ></script>
   </body>
 </html>
