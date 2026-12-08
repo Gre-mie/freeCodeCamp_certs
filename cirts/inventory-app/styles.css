@@ -62,6 +62,10 @@ form {
   background: var(--area-bg-color);
   border: 1px solid var(--main-border-color);
 }
+input, select {
+  border: 1px solid black;
+  border-radius: 3px;
+}
 h2 {
   text-align: center;
   margin-bottom: 0.8em;
@@ -159,7 +163,7 @@ span[class~="two"] > span:nth-child(2) {
     var(--rate-full-color)
   );
 }
-/*
+
 span[class~="three"] > span:first-child,
 span[class~="three"] > span:nth-child(2),
 span[class~="three"] > span:nth-child(3) {
@@ -167,7 +171,6 @@ span[class~="three"] > span:nth-child(3) {
     var(--rate-full-color)
   );
 }
-*/
 
 form > div {
   display: flex;
@@ -200,5 +203,12 @@ form > div {
   border-color: var(--button-border-color-active);
 }
 
-/* TODO: Add red starts to invalid feilds */
+label::after {
+  content: " *";
+  color: red;
+  font-weight: bold;
+}
+input:invalid, select:invalid {
+  border-color: red;
+}
 

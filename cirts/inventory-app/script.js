@@ -13,6 +13,7 @@ inventoryForm.addEventListener("submit", (event) => {
     console.log("WARNING: Form data incomplete upon submission")
   } else {
     addLineItem(formTitle, formAuthor, formCategory)
+    inventoryForm.reset()
   }
 })
 

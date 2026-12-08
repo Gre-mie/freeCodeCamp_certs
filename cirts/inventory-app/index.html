@@ -62,7 +62,6 @@
             <span class="status">In Progress</span>
           </td>
           <td>
-            <!-- add class to element, one, two or three, if status = read -->
             <span class="rate">
               <span></span>
               <span></span>
@@ -71,7 +70,6 @@
           </td>
         </tr>
 
-            <!-- read, to-read, in-progress -->
         <tr id="2" class="read">
           <td>Crafting Interpreters</td>
           <td>Robert Nystrom</td>
@@ -80,7 +78,6 @@
             <span class="status">Read</span> 
           </td>
           <td>
-            <!-- add class to element, one, two or three, if status = read -->
             <span class="rate two">
               <span></span>
               <span></span>
@@ -92,7 +89,7 @@
       </tbody>
     </table>
 
-    <form id="inventory-form" action="" method="">
+    <form id="inventory-form">
       <h2>Add a Book</h2>
       <div>
         <label for="form-book-title">Title</label>
@@ -113,7 +110,7 @@
           name="book-author"
           type="text"
           minlength="3"
-          max-length="100"
+          maxlength="100"
           size="20"
           required
         >
@@ -127,7 +124,7 @@
           required
         >
           <option value="">--choose a category--</option>
-          <hr/>
+          <hr>
           <option value="autobiography">Autobiography</option>
           <option value="education">Education</option>
           <option value="entertainment">Entertainment</option>
