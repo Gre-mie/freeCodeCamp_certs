@@ -48,3 +48,7 @@ This project has a video at:
 - <a href="https://youtu.be/bfqPTWYGoVQ" >Video on Youtube</a>
 - ./project-screenshots/gifs/cirt-playing-cards-2026-08-15_19.26.22.mkv
 
+## Inventory app
+<img width="200px" height="auto"
+alt="cert, inventory app project"
+src="" />

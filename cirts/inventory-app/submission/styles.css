@@ -1,0 +1,212 @@
+:root {
+  --main-bg-color: #e1e5f4;
+  --area-bg-color: white;
+  --main-text-color: black;
+  --main-border-color: #00001a;
+
+  --row-base-color: var(--area-bg-color);
+  --row-toread-color: #99ff99;
+  --row-inprogress-color: #ffff99;
+  --row-read-color: skyblue;
+
+  --status-border-color: #00001a;
+  --status-toread-bg-color: #99ff99;
+  --status-inprogress-bg-color: #ffff99;
+  --status-read-bg-color: skyblue;
+
+  --rate-empty-color: var(--row-base-color);
+  --rate-full-color: yellow;
+  --rate-border-color: #00001a;
+
+  --button-bg-color: skyblue;
+  --button-text-color: var(--main-text-color);
+  --button-border-color: skyblue;
+  --button-bg-color-hover: #99ff99;
+  --button-border-color-active: #99ff99;
+}
+
+/*    +-----------------+
+ *    |  NORMILISATION  |
+ *    +-----------------+
+*/
+ 
+html {
+  box-sizing: border-box;
+}
+html * {
+  box-sizing: inherit;
+  margin: 0;
+}
+
+body {
+  display: flex;
+  gap: 1em;
+  flex-flow: column wrap;
+  margin: 0;
+  padding: 1em;
+  width: 100%;
+  min-height: 100vh;
+  font-family: sans-serif;
+  color: var(--main-text-color);
+  background: var(--main-bg-color);
+}
+span {
+  display: inline-block;
+}
+form {
+  display: flex;
+  flex-flow: column wrap;
+  align-items: center;
+  margin: 2rem auto;
+  padding: 1em 2em;
+  background: var(--area-bg-color);
+  border: 1px solid var(--main-border-color);
+}
+input, select {
+  border: 1px solid black;
+  border-radius: 3px;
+}
+h2 {
+  text-align: center;
+  margin-bottom: 0.8em;
+}
+
+/*    +---------------+
+ *    |  MAIN STYLES  |
+ *    +---------------+
+*/
+
+h1 {
+  text-align: center;
+}
+table {
+  border-collapse: collapse;
+  background: var(--row-base-color);
+  border: 1px solid var(--main-border-color);
+}
+td, th {
+  padding: 0.3em 0.8em;
+}
+span[class="status"], span[class^="rate"] {
+  height: min-content;
+  width: max-content;
+  padding: 0.2em 0.5em;
+}
+span[class^="rate"] > span {
+  margin: 0.1em;
+  height: 1.5em;
+  width: 1.5em;
+  border: 1px solid var(--rate-border-color);
+  border-radius: 50%;
+  background-color: var(--rate-empty-color);
+}
+
+tr[class="to-read"] {
+  background-image: linear-gradient(
+    var(--row-toread-color) 0% 5%,
+    var(--row-base-color) 20% 80%,
+    var(--row-toread-color) 95% 100%
+  );
+}
+tr[class="in-progress"] {
+  background-image: linear-gradient(
+    var(--row-inprogress-color) 0% 5%,
+    var(--row-base-color) 20% 80%,
+    var(--row-inprogress-color) 95% 100%
+  );
+}
+tr[class="read"] {
+  background-image: linear-gradient(
+    var(--row-read-color) 0% 5%,
+    var(--row-base-color) 20% 80%,
+    var(--row-read-color) 95% 100%
+  );
+}
+
+td:has([class="status"]), td:has([class^="rate"]) {
+  text-align: center;
+}
+tr[class="to-read"] span[class="status"] {
+  background-image: radial-gradient(
+    var(--row-base-color),
+    var(--status-toread-bg-color)
+  );
+  border: 1px solid var(--status-border-color);
+  border-radius: 0.2em;
+}
+tr[class="in-progress"] span[class="status"] {
+  background-image: radial-gradient(
+    var(--row-base-color),
+    var(--status-inprogress-bg-color)
+  );
+  border: 1px solid var(--status-border-color);
+  border-radius: 0.2em;
+}
+tr[class="read"] span[class="status"] {
+  background-image: radial-gradient(
+    var(--row-base-color),
+    var(--status-read-bg-color)
+  );
+  border: 1px solid var(--status-border-color);
+  border-radius: 0.2em;
+}
+
+span[class~="one"] > span:first-child {
+  background-image: linear-gradient(
+    white 5%, var(--rate-full-color)
+  );
+}
+
+span[class~="two"] > span:first-child,
+span[class~="two"] > span:nth-child(2) {
+  background-image: linear-gradient(
+    white 5%, var(--rate-full-color)
+  );
+}
+
+span[class~="three"] span {
+  background-image: linear-gradient(
+    white 5%, var(--rate-full-color)
+  );
+}
+
+form > div {
+  display: flex;
+  flex-flow: row wrap;
+  justify-content: space-between;
+  margin-bottom: 0.4em;
+  min-width: 250px;
+  width: 100%;
+}
+#form-submit-book {
+  margin: 1em 1em 0.4em 1em;
+  padding: 0.3em 1em;
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: var(--button-text-color);
+  background-image: radial-gradient(
+    var(--area-bg-color),
+    var(--button-bg-color)
+  );
+  border: 3px solid var(--button-border-color);
+  border-radius: 0.5em;
+}
+#form-submit-book:hover {
+  background-image: radial-gradient(
+    var(--area-bg-color),
+    var(--button-bg-color-hover)
+  );
+}
+#form-submit-book:active {
+  border-color: var(--button-border-color-active);
+}
+
+label::after {
+  content: " *";
+  color: red;
+  font-weight: bold;
+}
+input:invalid, select:invalid {
+  border-color: red;
+}
+

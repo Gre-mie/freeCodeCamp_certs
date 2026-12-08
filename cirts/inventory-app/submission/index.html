@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="A book inventory application to keep track of books on a reading list.">
+    <meta name="keywords" content="book, inventory, track, reading, progress">
+
+    <meta name="robots" content="all noarchive nocache">
+
+    <link rel="stylesheet" href="./styles.css">
+
+    <meta property="og:title" content="Book Inventory">
+    <meta property="og:description" content="A book inventory application to keep track of books on a reading list.">
+    <meta property="og:type" content="website">
+
+    <meta name="application-name" content="Book Inventory" lang="en">
+    <title>Book Inventory</title>
+  </head>
+
+  <body>
+    <!-- NOTE: Tests are restricting, 
+          they dont allow additional columns or extra areas to add 
+          buttons for updating Status or rating area 
+    -->
+
+    <h1>Book Inventory</h1>
+    <table>
+      <thead>
+        <tr>
+          <th>Title</th>
+          <th>Author</th>
+          <th>Category</th>
+          <th>Status</th>
+          <th>Rate</th>
+        </tr>
+      </thead>
+      <tbody id="inventory-body">
+        <tr class="to-read">
+          <td>The Nature of Code</td>
+          <td>Daniel Shiffman</td>
+          <td>Education</td>
+          <td>
+            <span class="status">To Read</span>
+          </td>
+          <td>
+            <span class="rate">
+              <span></span>
+              <span></span>
+              <span></span>
+            </span>
+          </td>
+        </tr>
+
+        <tr id="1" class="in-progress">
+          <td>Thinking in Systems</td>
+          <td>Donella H. Meadows</td>
+          <td>Entertainment</td>
+          <td>
+            <span class="status">In Progress</span>
+          </td>
+          <td>
+            <span class="rate">
+              <span></span>
+              <span></span>
+              <span></span>
+            </span>
+          </td>
+        </tr>
+
+        <tr id="2" class="read">
+          <td>Crafting Interpreters</td>
+          <td>Robert Nystrom</td>
+          <td>Education</td>
+          <td>
+            <span class="status">Read</span> 
+          </td>
+          <td>
+            <span class="rate three">
+              <span></span>
+              <span></span>
+              <span></span>
+            </span>
+          </td>
+        </tr>
+
+      </tbody>
+    </table>
+
+    <form id="inventory-form">
+      <h2>Add a Book</h2>
+      <div>
+        <label for="form-book-title">Title</label>
+        <input 
+          id="form-book-title"
+          name="book-title"
+          type="text"
+          minlength="3"
+          maxlength="50"
+          size="20"
+          required
+        >
+      </div>
+      <div>
+        <label for="form-book-author">Author</label>
+        <input
+          id="form-book-author"
+          name="book-author"
+          type="text"
+          minlength="3"
+          maxlength="100"
+          size="20"
+          required
+        >
+      </div>
+
+      <div>
+        <label for="form-book-category">Category</label>
+        <select 
+          id="form-book-category"
+          name="book-category"
+          required
+        >
+          <option value="">--choose a category--</option>
+          <hr>
+          <option value="autobiography">Autobiography</option>
+          <option value="education">Education</option>
+          <option value="entertainment">Entertainment</option>
+          <option value="other">Other</option>
+        </select>
+      </div>
+      <input id="form-submit-book" type="submit" value="Add Book">
+    </form>
+
+    <script>
+      var inventoryBody = document.querySelector("#inventory-body")
+      var inventoryForm = document.getElementById("inventory-form")
+
+      // Adds a row with form information on form submission
+      inventoryForm.addEventListener("submit", (event) => {
+        event.preventDefault()
+        var formTitle = document.getElementById("form-book-title").value
+        var formAuthor = document.getElementById("form-book-author").value
+        var formCategory = document.getElementById("form-book-category").value
+
+        // check form data values are not empty strings
+        if (formTitle == "" || formAuthor == "" || formCategory == "") {
+          console.log("WARNING: Form data incomplete upon submission")
+        } else {
+          addLineItem(formTitle, formAuthor, formCategory)
+          inventoryForm.reset()
+        }
+      })
+
+      // Appends a line item with info from inventory form on submit
+      function addLineItem(bookTitle, bookAuthor, bookCategory) { 
+        var tableRow = document.createElement("tr")
+        tableRow.classList.add("to-read")
+
+        // Add title to row
+        var title = document.createElement("td")
+        var titleText = document.createTextNode(bookTitle)
+        title.appendChild(titleText)
+        tableRow.appendChild(title)
+
+        // Add author to row
+        var author = document.createElement("td")
+        var authorText = document.createTextNode(bookAuthor)
+        author.appendChild(authorText)
+        tableRow.appendChild(author)
+  
+        // Add category to row
+        var category = document.createElement("td")
+        switch (bookCategory) {
+          case "autobiography": 
+            category.appendChild(document.createTextNode("Autobiography"))
+            break;
+          case "education":
+            category.appendChild(document.createTextNode("Education"))
+            break
+          case "entertainment":
+            category.appendChild(document.createTextNode("Entertainment"))
+            break;
+          case "other":
+            category.appendChild(document.createTextNode("Other"))
+            break;
+          default:
+            console.log("WARNING: Category could not be found")
+        }
+        tableRow.appendChild(category)
+
+        // Add status to row (default status)
+        var status = document.createElement("td")
+        var statusChild = document.createElement("span")
+        statusChild.classList.add("status")
+        statusChild.appendChild(document.createTextNode("To Read"))
+        status.appendChild(statusChild)
+        tableRow.appendChild(status)
+
+        // Add rate to row (default rate)
+        var rate = document.createElement("td")
+        var rateChild = document.createElement("span")
+        rateChild.classList.add("rate")
+        for (var i = 0; i < 3; i++) {
+          rateChild.appendChild(document.createElement("span"))
+        }
+        rate.appendChild(rateChild)
+        tableRow.appendChild(rate)
+
+        inventoryBody.appendChild(tableRow)
+      }
+    </script>
+  </body>
+</html>
