@@ -51,4 +51,4 @@ This project has a video at:
 ## Inventory app
 <img width="200px" height="auto"
 alt="cert, inventory app project"
-src="" />
+src="https://github.com/Gre-mie/freeCodeCamp_certs/blob/main/project-screenshots/pngs/cert-inventory-app.png?raw=true" />
